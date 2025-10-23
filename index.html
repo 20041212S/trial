@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market Prediction</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <h1>Stock Market Prediction</h1>
+    <form id="predict-form">
+        <label for="ticker">Stock Ticker:</label>
+        <input type="text" id="ticker" name="ticker" value="AAPL" required>
+        <br>
+        <label for="start">Start Date:</label>
+        <input type="date" id="start" name="start">
+        <br>
+        <label for="end">End Date:</label>
+        <input type="date" id="end" name="end">
+        <br>
+        <button type="submit">Predict</button>
+    </form>
+    <h2>Prediction Result</h2>
+    <p id="result"></p>
+
+    <script>
+        document.getElementById('predict-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const ticker = document.getElementById('ticker').value;
+            const start = document.getElementById('start').value;
+            const end = document.getElementById('end').value;
+
+            try {
+                const response = await axios.get('http://127.0.0.1:5000/predict', {
+                    params: { ticker, start, end }
+                });
+                document.getElementById('result').textContent = 
+                    `Predicted Price for ${ticker}: $${response.data.predicted_price.toFixed(2)}`;
+            } catch (error) {
+                document.getElementById('result').textContent = 
+                    `Error: ${error.response?.data?.error || error.message}`;
+            }
+        });
+    </script>
+</body>
+</html>
+
